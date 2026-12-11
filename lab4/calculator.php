@@ -1,67 +1,63 @@
-<?php declare(strict_types=1); ?>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Калькулятор</title>
-</head>
-<body>
-
-<h1>Калькулятор</h1>
-
 <?php
-$num1 = null;
-$num2 = null;
-$operator = "+";
+declare(strict_types=1);
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $num1 = (int)$_POST["num1"];
-    $num2 = (int)$_POST["num2"];
-    $operator = strip_tags($_POST["operator"]);
-}
+$result = null;
+$error = null;
 
-    if (!is_null($num1) && !is_null($num2)) {
-        if ($operator == "+") {
-            $result = $num1 + $num2;
-        }
-        if ($operator == "-") {
-            $result = $num1 - $num2;
-        }
-        if ($operator == "*") {
-            $result = $num1 * $num2;
-        }
-        if ($operator == "/") {
-            if ($num2 == 0){
-                $result = "На ноль делить нельзя <br>";
-            } else {
-                $result = $num1 / $num2;
-            }
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $num1 = filter_input(INPUT_POST, 'num1', FILTER_VALIDATE_FLOAT);
+    $num2 = filter_input(INPUT_POST, 'num2', FILTER_VALIDATE_FLOAT);
+    $operator = $_POST['operator'] ?? '';
+
+    if ($num1 === false || $num1 === null || $num2 === false || $num2 === null) {
+        $error = 'Введите корректные числа.';
+    } elseif (!in_array($operator, ['+', '-', '*', '/'], true)) {
+        $error = 'Неизвестный оператор.';
+    } else {
+        switch ($operator) {
+            case '+':
+                $result = $num1 + $num2;
+                break;
+            case '-':
+                $result = $num1 - $num2;
+                break;
+            case '*':
+                $result = $num1 * $num2;
+                break;
+            case '/':
+                if ($num2 == 0) {
+                    $error = 'На ноль делить нельзя.';
+                } else {
+                    $result = $num1 / $num2;
+                }
+                break;
         }
     }
-    echo $result . "<br>";
+}
+
+if ($error !== null) {
+    echo '<p>' . htmlspecialchars($error) . '</p>';
+} elseif ($result !== null) {
+    echo '<p>Результат: ' . htmlspecialchars((string) $result) . '</p>';
+}
 ?>
 
-<form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
+<form action="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>" method="post">
 
-<p><label for="num1">Число 1</label><br>
-<input type="text" name="num1" id="num1" required value="<?=$num1?>"></p>
+    <p><label for="num1">Число 1</label><br>
+    <input type="text" name="num1" id="num1" required></p>
 
-<p><label for="operator">Оператор</label><br>
-<select name="operator" id="operator">
-    <option value="+" <?php if ($operator == "+") {echo "selected";}?> >+</option>
-    <option value="-" <?php if ($operator == "-") {echo "selected";}?>>-</option>
-    <option value="*" <?php if ($operator == "*") {echo "selected";}?>>*</option>
-    <option value="/" <?php if ($operator == "/") {echo "selected";}?>>/</option>
-</select></p>
+    <p><label for="operator">Оператор</label><br>
+    <select name="operator" id="operator">
+        <option value="+" selected>+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select></p>
 
-<p><label for="num2">Число 2</label><br>
-<input type="text" name="num2" id="num2" required value="<?=$num2?>"></p>
+    <p><label for="num2">Число 2</label><br>
+    <input type="text" name="num2" id="num2" required></p>
 
-<button type="submit">Считать!</button>
+    <button type="submit">Считать!</button>
 
 </form>
-
-</body>
-</html>
