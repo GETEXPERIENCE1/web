@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config-sample.php';
 
 // Подключение к базе данных
 $link = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
