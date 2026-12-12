@@ -1,4 +1,7 @@
 <?php
+require_once 'lab4/site/table.php'; //
+?>
+<?php 
 declare(strict_types=1);
 
 $cols = 0;
