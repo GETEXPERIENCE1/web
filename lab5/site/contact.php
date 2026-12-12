@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($subject === '' || $body === '') {
         $message = 'Заполните все поля формы.';
     } else {
-        $to = 'senior.morgunoff2017@yandex.ru';
+        $to = 'stopwars.99@mail.ru';
 
         $headers = "From: admin@center.ogu\r\n";
         $headers .= "MIME-Version: 1.0\r\n";
